@@ -1,1 +1,1 @@
-# coding-project-template
+AI Movie Recommender project that trains the model based on a limited dataset and run it to test it.
