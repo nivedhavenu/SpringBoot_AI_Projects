@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Template Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Support Template Generator</h1>
+        <form id="templateForm">
+            <label for="issueType">Issue Type:</label>
+            <input type="text" id="issueType" name="issueType" required>
+            <button type="submit">Generate Template</button>
+        </form>
+        <div id="result" class="result"></div>
+    </div>
+    <script>
+        document.getElementById('templateForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            const issueType = document.getElementById('issueType').value;
+            const response = await fetch('/api/templates/generate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ issueType })
+            });
+            const data = await response.json();
+            document.getElementById('result').innerText = data.template;
+        });
+    </script>
+</body>
+</html> 
+
+
+
